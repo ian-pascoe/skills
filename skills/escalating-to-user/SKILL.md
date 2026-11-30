@@ -55,4 +55,4 @@ When the user replies with answers and overrides:
 
 1. Redo the work resting on each changed decision, revising or deleting stale artifacts.
 2. Present only the changed decisions and any new escalations.
-3. Act on held durable work once the user confirms the ledger.
+3. Act on the ledger once the user confirms it.

@@ -20,7 +20,7 @@ If `docs/agents/code-host.md` names a remote this repo doesn't have, stop and re
 Resolve the host in order:
 
 1. A host explicitly told to you by the user or a brief.
-2. The host and reference in `docs/agents/code-host.md` (when it names this remote). Take its merge method too, if listed, for the calling skill.
+2. The host and reference in `docs/agents/code-host.md` (when it names this remote).
 3. The host named in `docs/agents/issue-tracker.md`.
 4. The remote's hostname from this table:
 
@@ -39,6 +39,8 @@ Resolve the host in order:
    - `https://<host>/api/v1/version` answers → Gitea (`gitea.md`).
    - Otherwise, the host whose CLI (`gh`, `glab`, `cafe`) recognises the repo.
    - If none recognises it, or more than one does, report the host as **ambiguous**.
+
+Take the merge method from `docs/agents/code-host.md` too, if listed and it names this remote, for the calling skill.
 
 ## 3. Check access
 

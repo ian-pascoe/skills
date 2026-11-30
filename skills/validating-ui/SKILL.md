@@ -21,11 +21,17 @@ Pick a **driver** for each surface, loading its guide from its CLI before its fi
 - a native desktop app: `agent-desktop` (`agent-desktop skills get platform`). One that renders through a web view without CDP, such as Tauri on macOS or Linux, `impeccable` reviews from source only, as its `audit` and `critique` say. One built on a non-web toolkit, such as AppKit, WPF, GTK, or Qt, `impeccable` has no path for: it skips step 3, and the hand back names the skip.
 - a native mobile app: no driver; `impeccable` reviews it from source, on its native path.
 
-A missing prerequisite skips only the part that needs it: without `impeccable`, step 3; without a surface's driver, that surface runs as unrendered; without `ffmpeg`, the demos. Name each in the hand back with its install command from the `ian-pascoe/skills` README's UI validation section, and log it.
+**Missing prerequisites** skip only the part that needs them (name each in the hand back with its install command from the `ian-pascoe/skills` README's UI validation section, and log it):
 
-Run the head in the current checkout and the base in a temporary worktree at the merge base with the fixed point, each started the way the repo starts it (its scripts, README, or `AGENTS.md`): in the background, its log teed to a file, with a recorded way to stop it. Take a free port and your own driver session, since other runs may share the machine. Seed the same state in both. A surface the change adds has no base.
+- without `impeccable` → skip step 3;
+- without a surface's driver → treat that surface as **unrendered**;
+- without `ffmpeg` → skip demos.
 
-A surface you can't run is **unrendered**: `impeccable` reviews it from source, its base comes from committed visual-regression goldens or screenshot fixtures where the repo has them, and you log it.
+**Launch head and base:**
+
+1. Start the head in the current checkout and the base in a temporary worktree at the merge base with the fixed point (skip base for a new surface).
+2. Use the repo's own start command (scripts, README, or `AGENTS.md`): run in the background, tee logs to a file, record how to stop it, pick a free port and your own driver session (other runs may share the machine), and seed identical state in both.
+3. Any surface you can't run is **unrendered**: `impeccable` reviews it from source, its base comes from committed visual-regression goldens or screenshot fixtures if the repo has them, and you log it.
 
 Done when each surface runs at its head, and at its base unless it is new, or is unrendered with the reason.
 
@@ -67,7 +73,10 @@ Done when every finding is classified as blocking or advisory, and marked worth 
 
 ## 5. Fix
 
-Fix each finding worth fixing, reading `impeccable`'s craft floor before the first edit and the playbook of the command its report suggests. Typecheck and run the tests covering the code you changed, then commit only the paths the fixes touch.
+1. Read `impeccable`'s craft floor before the first edit, plus the playbook for any command its report suggests.
+2. Fix each finding marked worth fixing.
+3. Typecheck and run the tests covering the changed code.
+4. Commit only the paths your fixes touch.
 
 Done when each finding worth fixing is fixed in a commit, or its fix failed and it is left with the reason: open if it blocks, unfixed if it is advisory.
 
@@ -106,9 +115,12 @@ Done when every app you started is stopped and every item above is with the call
 
 ## Post the UI report
 
-Whoever posts the UI report, on a PR or in a review report, puts its screenshots and demos on the code host first, finding the host with `code-host` (**Attach media**):
+Before posting the UI report on a PR or in a review report, host its screenshots and demos via `code-host` (**Attach media**):
 
-- **Upload** each file where the host reference has a working upload, swapping its local path for the hosted URL. Post a demo as video where the reference says the host plays it, otherwise as a GIF converted with `ffmpeg`; lower its frame rate and width until it fits the host's size cap.
-- **Link** committed files where it has none, or the upload fails: commit the evidence to the repo's one `ui-evidence` branch on the push remote, in a temporary worktree, under `<branch>/<head>/`. Where the branch doesn't exist yet, start it with a commit that has no parent, so it shares no history with the code. Push without force; when another run pushed first, rebase onto its tip and push again, since each run writes only its own directory. Swap each local path for the reference's committed-file URL at the commit you pushed, committing a demo as a GIF. Leave the branch in place, since the links point into it.
+- **Upload** (when the host reference supports upload): upload each file and replace its local path with the hosted URL. Post a demo as video if the reference says the host plays it; otherwise convert it to a GIF with `ffmpeg`, lowering frame rate and width until it fits the host's size cap.
+- **Link committed files** (when the host has no upload, or upload fails):
+  1. In a temporary worktree on the push remote's single `ui-evidence` branch, commit the evidence under `<branch>/<head>/` (converting demos to GIF). If `ui-evidence` doesn't exist yet, create it as an orphan commit with no shared code history.
+  2. Push without force; if another run pushed first, rebase onto its tip and push again (each run writes only its own directory).
+  3. Replace each local path with the reference's committed-file URL at the pushed commit, and leave `ui-evidence` in place.
 
-Keep the evidence off the change's own branch, so it never enters the diff. Done when every screenshot and demo in the report resolves on the host.
+Keep evidence off the change's own branch so it never enters the diff. Done when every screenshot and demo in the report resolves on the host.

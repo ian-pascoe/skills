@@ -26,13 +26,13 @@ Run `grilling` rounds with the user, asking only the architecture on the frontie
 - If an architecture question waits on a detail: decide that detail yourself, state it in the round, and carry it into the ledger as a decision. If that detail passes `escalating-to-user`'s escalation tests, ask it in the round instead.
 - If using `subagent-grilling` without a named model and the harness offers a choice: fold the interviewee model confirmation into the first round so the detail phase starts without pausing.
 
-Done when every architecture question on the tree is answered. Do not start the detail phase while architecture remains open.
+Done when every architecture question on the tree is answered; only then move to step 3.
 
 ## 3. Grill the detail
 
 Run the chosen detail skill over the rest of the tree, treating the user's answers and any detail decided in step 2 as settled:
 
-- **With `subagent-grilling`**: include those settled decisions and the architecture/detail line in the interviewee's brief so it flags anything that crosses back into architecture or contradicts a settled answer as **ESCALATE**.
+- **With `subagent-grilling`**: include the architecture/detail line (alongside any detail decided in step 2) in the interviewee's brief so it flags anything that crosses back into architecture or contradicts a settled answer as **ESCALATE**.
 - **Late architecture rule**: architecture that turns up here (a new seam, dependency, or contract) or a detail that would change one of the user's answers belongs to the user regardless of the escalation tests — escalate it with your recommendation as its provisional answer.
 
 Done when the detail frontier is empty.

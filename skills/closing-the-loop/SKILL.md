@@ -12,23 +12,29 @@ Close the loop on a coding run: look back at what in the agent's **environment**
 
 ## Friction log
 
-The **friction log** records each moment a run fought its environment rather than the work: a file or fact that took a long search, a mistake a check or the reviewer should have caught, a tool call that cost more than it returned, a red check, a fix cycle, a flaky rerun, an escalation, or information the agent couldn't reach. Each entry names its moment, such as the commit, check, finding, or tool call, and what it cost.
+Record each moment a run fought its environment rather than the work:
 
-A skill that runs this one keeps the log from the start of its run and passes it in, with the **current scope**: open work it can still take fixes into, or none. Run on your own, build the log from the current session's record, or the session the user names, and take that session's open work as the current scope.
+- a file or fact that took a long search;
+- a mistake a check or reviewer should have caught;
+- a tool call that cost more than it returned;
+- a red check, fix cycle, flaky rerun, or escalation;
+- information the agent couldn't reach.
+
+Each entry names its moment (commit, check, finding, or tool call) and what it cost.
+
+- **Called by another skill**: take the friction log and **current scope** (open work that can still accept fixes, or none) it passes in.
+- **Run alone**: build the friction log from the current session's record (or the session the user names) and take that session's open work as the current scope.
 
 ## Steps
 
-1. Take the friction log. If it is empty, report that the run was smooth and stop.
-
-2. Run `writing-for-agents` for the reference behind steering files and skills.
-
-3. **Diagnose.** For each entry, find the cause in the environment and the change that would have prevented it, in one of the **categories** below, placed as **Where changes go** says. Done when every entry has a candidate fix or a reason it has none.
-
+1. **Check the friction log.** If it is empty, report that the run was smooth and **stop**.
+2. **Load reference.** Run `writing-for-agents` for steering-file and skill guidance.
+3. **Diagnose.** For each entry, identify the environmental cause and the preventing change in one of the **Categories** below, placed per **Where changes go**. Done when every entry has a candidate fix or a reason it has none.
 4. **Triage.** Hold every candidate to **The bar** below, and record each one that misses as a decision naming the test it failed. Done when every candidate is kept or dropped.
-
-5. **Route** each kept fix, and act on its route. Done when every kept fix is made or handed back, filed, escalated, or drafted.
-
-6. Report in order of severity: each fix with its log entry, category, change, and route, with the link of what you filed; then the dropped candidates and why.
+5. **Route.** Route each kept fix under **Routes** below and act on it. Done when every kept fix is made or handed back, filed, escalated, or drafted.
+6. **Report** in severity order:
+   - Each kept fix: its log entry, category, change, route, and any filed link.
+   - Each dropped candidate: the test from **The bar** it failed.
 
 ## Categories
 

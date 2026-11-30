@@ -20,7 +20,7 @@ Done when every gate except approvals holds, or the change is held with its esca
 
 ## Retro and ledger
 
-1. Run `closing-the-loop` on the friction log with no current scope, as in `landing`'s **Retro**.
+1. Run `closing-the-loop` as `landing`'s **Retro** does.
 2. Present all of `landing`'s ledger with **on approach** in place of landed, additionally including:
    - the PR link and exact head SHA that passed review and checks;
    - every provisional answer the PR rests on (the user's sign-off settles them);
