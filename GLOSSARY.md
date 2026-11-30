@@ -51,7 +51,7 @@ The part of a design tree that reaches past one module's implementation, which t
 _Avoid_: high level, big picture
 
 **Detail**:
-The part of a design tree inside one module's implementation, which the agent owns in a split grilling.
+The part of a design tree inside one module's implementation, which the agent or an interviewee owns in a split grilling.
 _Avoid_: weeds, low level
 
 ## Subagent grilling
