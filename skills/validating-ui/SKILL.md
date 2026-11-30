@@ -31,7 +31,18 @@ Done when each surface runs at its head, and at its base unless it is new, or is
 
 ## 3. Audit and critique
 
-Run `impeccable`'s `audit`, then its `critique`, each in a fresh subagent, so neither sees the other's findings. Brief each with the working directory, the `impeccable` skill's path and the command to run, each surface's source paths and, where `impeccable` can reach it, its live URL or CDP target at the head, and the sizes it ships at. Neither saves a report or asks the user anything: `audit` skips Save the Report and Recommended Actions; `critique` skips Persist the Snapshot and Ask the User, ending with `Questions skipped: run by validating-ui`, and spawns its own two assessments where the subagent can, taking its read-only or delegated path only where it can't. Each returns its full report, with every finding's severity, location, and evidence. Both read the repo's `PRODUCT.md`; without one, they review without product context, and the hand back says so, pointing at `setup-ian-pascoe-skills`, which writes it with `impeccable`'s `init`. A desktop app has one window, so each subagent leaves it as it found it. Without a subagent tool, run each in turn yourself and say so in the hand back.
+Run `impeccable`'s `audit`, then its `critique`, each in a **fresh subagent** so neither sees the other's findings. Without a subagent tool, run each in turn yourself and note that in the hand back.
+
+Brief each subagent with:
+
+- Working directory, the `impeccable` skill's path, and the command (`audit` or `critique`).
+- Each surface's source paths, its live URL or CDP target at the head where reachable, and the sizes it ships at.
+- **Strict rules**:
+  - Save no report files and ask the user nothing: `audit` skips Save the Report and Recommended Actions; `critique` skips Persist the Snapshot and Ask the User, ends with `Questions skipped: run by validating-ui`, and spawns its two assessments where possible (falling back to read-only or delegated only where it can't).
+  - Return the full report with every finding's severity, location, and evidence.
+  - For a single-window desktop app, leave the window as you found it.
+
+Both read `PRODUCT.md`. If it is missing, they review without product context and the hand back notes it, pointing at `setup-ian-pascoe-skills` (which writes it via `impeccable`'s `init`).
 
 Done when both reports are back for every surface that takes this step, or a failed or skipped run is noted with the reason.
 
@@ -62,18 +73,22 @@ Done when each finding worth fixing is fixed in a commit, or its fix failed and 
 
 ## 6. Capture screenshots and a demo
 
-Capture from the head with the fixes, restarting it if it doesn't reload them. Evidence that shows a blocker still present leaves that blocker open.
+Capture from the fixed head (restarting the app if it doesn't hot-reload). If evidence shows a blocker still present, leave that blocker open.
 
-**Screenshots.** For each rendered surface, screenshot the base and the head in the same state at each size it ships at: by default 1440×900 and 390×844 for a responsive web page, and the app's default window for a desktop app. Write them outside the repo, in a directory named for the branch under the system temp directory, as `<surface>-<size>-<base|head>.png`, so they stay out of the change's commits.
+**Screenshots:**
 
-**Demo.** Record one short video of the change working at the head: its main flow, as the spec describes it, from the state a user starts in to the result they came for, at the surface's main size. Walk it once unrecorded to find the steps, then take it in one go, paced for a person watching: wait for each step to settle and hold on the result. Keep it under 30 seconds; a change with several independent flows gets one demo each. Save each beside the screenshots as `<flow>-demo.mp4`.
+- For each rendered surface, screenshot the base and the head in the same state at every size it ships at (default: `1440×900` and `390×844` for responsive web; default window size for desktop).
+- Write files outside the repo in a branch-named directory under the system temp directory as `<surface>-<size>-<base|head>.png` so they never enter commits.
 
-- `agent-browser`: `record start` with an `.mp4` path and `--cursor`, then `record stop`. It needs `ffmpeg`.
-- `agent-desktop` has no recorder: record the window's bounds (`get --property bounds`) with `ffmpeg`'s screen grabber for the OS: `avfoundation` on macOS, which grabs the whole display, so crop it to the bounds at the display's scale (`list-displays`); `gdigrab` on Windows; `x11grab` on Linux under X11. Where screen recording is denied or unavailable, such as under Wayland, screenshot the window after each step and stitch the frames into an `.mp4` at one frame per second, and say the demo is a slideshow.
+**Demo:**
 
-A demo that shows a failure, such as an error, a stuck state, or a step that does nothing, is an open blocker, not a demo; the rerun after its fix records the demo.
+- Record one short video per independent flow at the head (main flow per spec, start state to final result, main size), saved beside the screenshots as `<flow>-demo.mp4`.
+- Walk the flow once unrecorded to verify the steps, then record in one go under 30 seconds, paced for a human viewer (wait for steps to settle and hold on the final result).
+- `agent-browser`: `record start` with an `.mp4` path and `--cursor`, then `record stop` (needs `ffmpeg`).
+- `agent-desktop` (no built-in recorder): record window bounds (`get --property bounds`) with `ffmpeg`'s OS grabber — `avfoundation` on macOS (crop display capture to bounds at display scale from `list-displays`), `gdigrab` on Windows, `x11grab` on Linux/X11. Where screen recording is unavailable (such as Wayland), screenshot each step and stitch into a 1 fps `.mp4`, noting it is a slideshow.
+- A recording that shows a failure (error, stuck state, no-op step) is an open blocker, not a demo — record the demo after fixing it.
 
-Done when every rendered surface has a base and a head screenshot at every size, and each flow has a demo that runs start to finish, or an open blocker in its place.
+Done when every rendered surface has base and head screenshots at every size, and each flow has a clean start-to-finish demo or an open blocker in its place.
 
 ## 7. Hand back
 

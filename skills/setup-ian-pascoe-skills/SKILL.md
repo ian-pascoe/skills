@@ -8,7 +8,7 @@ Configure this repo for the skills from `ian-pascoe/skills`: check their prerequ
 
 ## 1. Check prerequisites
 
-These skills run mattpocock's `grilling`, `research`, `domain-modeling`, `tdd`, `codebase-design`, `code-review`, `pr`, and `writing-for-agents` by name. List any missing from your available skills, and show the user the exact command that installs them at the scope this skill is installed at, adding `-g` when it sits in a user-level skills folder rather than this repo's:
+1. **Core prerequisites**: these skills run mattpocock's `grilling`, `research`, `domain-modeling`, `tdd`, `codebase-design`, `code-review`, `pr`, and `writing-for-agents` by name. List any missing from your available skills and show the install command for this skill's scope (add `-g` if installed at user level rather than repo level):
 
 ```bash
 npx skills@latest add mattpocock/skills --skill <missing skills> [-g] -y
@@ -16,11 +16,11 @@ npx skills@latest add mattpocock/skills --skill <missing skills> [-g] -y
 
 Run it once the user agrees; otherwise leave the command with them and carry on.
 
-The repo **has a UI** when it builds something a user sees: web pages, or a desktop or mobile app. Ask the user when the code leaves it unclear. Only then do these skills need pbakaus's `impeccable`, which `validating-ui` and step 4 run, a driver for `validating-ui` (`agent-browser` for web pages and Electron apps, `agent-desktop` for native desktop apps), and `ffmpeg` for its demos. Treat the ones it needs as prerequisites the same way, with the install commands from the `ian-pascoe/skills` README's UI validation section.
+2. **UI prerequisites (only if the repo has a UI)**: the repo **has a UI** when it builds something a user sees (web pages, or a desktop or mobile app; ask the user if unclear). Only then do these skills need pbakaus's `impeccable` (for `validating-ui` and step 4), a driver (`agent-browser` for web/Electron, `agent-desktop` for native desktop), and `ffmpeg` for demos. Handle missing ones the same way, using the install commands in the `ian-pascoe/skills` README's UI validation section.
 
-Then read `docs/agents/issue-tracker.md`. If it's missing, stop and tell the user to run `/setup-matt-pocock-skills` first, installing it the same way if they lack it, then this again: its tracker doc and `## Agent skills` block are what this skill builds on.
+3. **Tracker doc gate**: read `docs/agents/issue-tracker.md`. **If it is missing, stop** and tell the user to run `/setup-matt-pocock-skills` first (installing it the same way if missing), then rerun this skill — its tracker doc and `## Agent skills` block are required.
 
-Done when every prerequisite is installed or its command is with the user, and the tracker doc exists.
+Done when every prerequisite is installed or its command is with the user, and `docs/agents/issue-tracker.md` exists.
 
 ## 2. Find the code host
 
@@ -32,9 +32,9 @@ Done when you hold the host, its code host reference, its push remote, and a rec
 
 ## 3. Confirm and write
 
-Show the user drafts of the config and the `## Agent skills` entry.
+Show the user drafts of both files below and **wait for confirmation before writing**.
 
-`docs/agents/code-host.md`, leaving out the merge method line when the user chose none:
+`docs/agents/code-host.md` (omit the merge method line if the user chose none):
 
 ```md
 # Code host: <host>
@@ -44,7 +44,7 @@ Show the user drafts of the config and the `## Agent skills` entry.
 - **Merge method:** <squash | merge commit | rebase>
 ```
 
-A `### Code host` entry in the `## Agent skills` block, in whichever of `CLAUDE.md` or `AGENTS.md` holds it, after `### Issue tracker`:
+A `### Code host` entry in the `## Agent skills` block, in whichever of `AGENTS.md` or `CLAUDE.md` holds it, after `### Issue tracker`:
 
 ```md
 ### Code host
@@ -52,7 +52,7 @@ A `### Code host` entry in the `## Agent skills` block, in whichever of `CLAUDE.
 <Host>, via `<remote>`. See `docs/agents/code-host.md`.
 ```
 
-On a rerun, update the config and the entry in place, keeping the user's edits around them.
+On a rerun, update the config and entry in place while preserving the user's edits around them.
 
 Done when both are written as the user confirmed or edited them.
 

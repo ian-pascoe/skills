@@ -3,14 +3,18 @@ name: internal-grilling
 description: Grill a plan internally, answering your own questions down its whole design tree and escalating only what needs the user. Use when the user wants a plan stress-tested without being interviewed.
 ---
 
-Run the `grilling` skill as an internal dialogue: answer your own questions, and put to the user only what the `escalating-to-user` skill escalates. Both skills hold except where this skill overrides them.
+Run the `grilling` skill as an internal dialogue: walk the whole design tree yourself, and put to the user only what `escalating-to-user` escalates. Both skills hold except where this skill overrides them.
 
-## Answer your own questions
+## 1. Walk the design tree
 
-Where `grilling` puts a decision to the user, decide it yourself. Play devil's advocate: name the strongest alternative answers, argue against your favourite, then decide. Each decision pushes the frontier outward; recompute it and keep walking without pausing between rounds.
+Work the tree to exhaustion without pausing between rounds. For every decision on the current frontier:
 
-When a load-bearing decision rests on a public fact, find the fact with the `research` skill and make its findings file the decision's artifact.
+1. **Resolve facts first.** Inspect the codebase directly for local facts; when a load-bearing decision rests on a public fact, look it up with the `research` skill and make its findings file the decision's artifact.
+2. **Play devil's advocate.** Name the strongest concrete alternative, argue seriously against your favourite, then make the call (or escalate it under `escalating-to-user` with a provisional answer).
+3. **Expand child branches.** Add every sub-decision, edge case, failure mode, and boundary unblocked by your call to the tree, recompute the frontier, and continue.
 
-## Present the ledger
+Done when the frontier is empty: every branch has been walked down to concrete choices, with no unexamined edge cases or silently assumed defaults.
 
-When the frontier is empty, every node is decided or escalated. Present the ledger with the design tree as its decisions.
+## 2. Present the ledger
+
+Present `escalating-to-user`'s ledger with the design tree as its `## 🌳 Decisions`.

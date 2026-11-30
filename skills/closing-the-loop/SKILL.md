@@ -24,7 +24,7 @@ A skill that runs this one keeps the log from the start of its run and passes it
 
 3. **Diagnose.** For each entry, find the cause in the environment and the change that would have prevented it, in one of the **categories** below, placed as **Where changes go** says. Done when every entry has a candidate fix or a reason it has none.
 
-4. **Triage.** Hold each candidate to **the bar**. Record each one that misses as a decision naming the test it failed. Done when every candidate is kept or dropped.
+4. **Triage.** Hold every candidate to **The bar** below. **Default to dropping**: if any of the four tests is in doubt, drop it and record the test it failed. Done when every candidate is kept or dropped.
 
 5. **Route** each kept fix, and act on its route. Done when every kept fix is made or handed back, filed, escalated, or drafted.
 
@@ -71,7 +71,7 @@ The route follows where the fix lives and whether the current scope already cove
   - no open issue covers it, after a search; when one does, report its link instead;
   - the repo accepts issues, and the draft follows its contributing guide and templates.
 
-  Write it for the maintainer: what happened, how to reproduce it, and what you expected. The tracker doc holds filing to the user's own repos, so filing elsewhere takes the user's yes, overriding the tracker doc for that issue: escalate each ready draft, worded so "yes" files it, and file it on that yes. A draft for a repo the tracker doc names as never to file into stays in the report, for the user to file.
+  Write the draft for the maintainer: what happened, minimal reproduction steps, and expected behaviour. **Hard gate:** the tracker doc restricts filing to the user's own repos, so escalate every ready outside-repo draft worded so "yes" files it, and **file nothing outside the user's repos until the user says yes**. Any draft for a repo the tracker doc marks as never to file into stays in the report for the user to file.
 
 - **Proposal**: the fix lives in the user's own setup, such as their global `AGENTS.md`, dotfiles, or harness config, even where a repo holds it. Draft the change in the report for the user to pick.
 
