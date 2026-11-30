@@ -34,7 +34,7 @@ Global invariants:
 ## Build
 
 1. Build with `tdd`. Treat seams named in the plan or ticket as agreed; otherwise choose them yourself and list them in the PR body.
-2. Typecheck and run single test files as you go; run the full suite once at the end (unless user or environment rules defer full-suite runs to CI).
+2. Typecheck and run single test files as you go, and the full suite once at the end.
 3. Commit only the paths the change touches; leave unrelated dirty files unstaged and note them for the ledger.
 
 ## Review
@@ -47,7 +47,7 @@ The PR's **target** is the default branch, or the branch a stacked change stacks
 4. **Triage findings**:
    - **Blocking**: every Spec finding, every hard violation of a documented standard, and every UI blocker `validating-ui` left open.
    - **Advisory**: baseline smells and advisory UI findings left open — fix the ones you agree with and list the rest in the PR.
-5. **Clear blockers**: fix each blocker, or dismiss it with a reason recorded as a decision (escalate any dismissal only the user can judge). After any fix, count a cycle and repeat **Review** until zero blockers remain (stopping to escalate after three cycles).
+5. **Clear blockers**: fix each blocker, or dismiss it with a reason recorded as a decision (escalate any dismissal only the user can judge). After any fix, count a cycle and repeat **Review** until zero blockers remain.
 6. **Post the review report**: a top-level comment the host doesn't count as an open thread (**Comment**), or a `## Review` section of the PR body (**Edit PR body**) where the host has none. Include:
    - the exact head commit SHA reviewed;
    - any dismissals and their reasons;
@@ -58,7 +58,7 @@ Done when zero blockers remain on the current head.
 
 ## Open the PR
 
-1. **Push the exact reviewed head** — never push unreviewed commits:
+1. **Push the reviewed head**:
    `git push <remote> <reviewed-sha>:refs/heads/<branch>` (add `--force-with-lease` after a rebase).
 2. **Open the PR** if the branch doesn't have one yet (**Open PR**), targeting its target branch:
    - Write the body with `pr`.
@@ -72,7 +72,7 @@ The PR is ready to merge once its current diff has passed review and its current
 
 **Checks:**
 
-1. Wait on the PR's checks (**Checks**) — use your harness's PR watch tool if available; otherwise poll every 30 s where the host has no watch command.
+1. Wait on the PR's checks (**Checks**), polling every 30 s where the host has no watch command.
    - No check changes state for 60 minutes → escalate and keep waiting.
    - No checks exist only when merge rules require none, the repo has no workflow config for the host, and nothing reports 2 minutes after push; record this in the ledger.
 2. On a failure, read the logs:
@@ -133,7 +133,7 @@ Once the change has landed or is held, run `closing-the-loop` on the friction lo
 
 Present the ledger after acting, covering:
 
-- Outcome: landed PR, or held PR with escalations.
+- Outcome: the change landed, or held with its escalations and any open PR.
 - Each surface `validating-ui` checked, with head screenshots beside base, and its demos.
 - Every decision, including dismissed findings.
 - Any unrelated dirty files left out.

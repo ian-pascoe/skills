@@ -86,7 +86,7 @@ Capture from the fixed head (restarting the app if it doesn't hot-reload). If ev
 - Walk the flow once unrecorded to verify the steps, then record in one go under 30 seconds, paced for a human viewer (wait for steps to settle and hold on the final result).
 - `agent-browser`: `record start` with an `.mp4` path and `--cursor`, then `record stop` (needs `ffmpeg`).
 - `agent-desktop` (no built-in recorder): record window bounds (`get --property bounds`) with `ffmpeg`'s OS grabber — `avfoundation` on macOS (crop display capture to bounds at display scale from `list-displays`), `gdigrab` on Windows, `x11grab` on Linux/X11. Where screen recording is unavailable (such as Wayland), screenshot each step and stitch into a 1 fps `.mp4`, noting it is a slideshow.
-- A recording that shows a failure (error, stuck state, no-op step) is an open blocker, not a demo — record the demo after fixing it.
+- A demo that shows a failure (error, stuck state, no-op step) is an open blocker, not a demo — record the demo after fixing it.
 
 Done when every rendered surface has base and head screenshots at every size, and each flow has a clean start-to-finish demo or an open blocker in its place.
 

@@ -7,14 +7,14 @@ Run the `grilling` skill as an internal dialogue: walk the whole design tree you
 
 ## 1. Walk the design tree
 
-Work the tree to exhaustion without pausing between rounds. For every decision on the current frontier:
+Work the tree without pausing between rounds. For every decision on the frontier:
 
-1. **Resolve facts first.** Inspect the codebase directly for local facts; when a load-bearing decision rests on a public fact, look it up with the `research` skill and make its findings file the decision's artifact.
-2. **Play devil's advocate.** Name the strongest concrete alternative, argue seriously against your favourite, then make the call (or escalate it under `escalating-to-user` with a provisional answer).
-3. **Expand child branches.** Add every sub-decision, edge case, failure mode, and boundary unblocked by your call to the tree, recompute the frontier, and continue.
+1. **Resolve public facts.** When a load-bearing decision rests on a public fact, look it up with the `research` skill and make its findings file the decision's artifact.
+2. **Play devil's advocate.** Name the strongest concrete alternative, argue seriously against your favourite, then decide (or escalate under `escalating-to-user` with a provisional answer).
+3. **Keep walking.** Expand every edge case, failure mode, and boundary unblocked by your call until the frontier is empty.
 
-Done when the frontier is empty: every branch has been walked down to concrete choices, with no unexamined edge cases or silently assumed defaults.
+Done when the frontier is empty and every branch is settled down to concrete choices.
 
 ## 2. Present the ledger
 
-Present `escalating-to-user`'s ledger with the design tree as its `## 🌳 Decisions`.
+Present the ledger with the design tree as its decisions.

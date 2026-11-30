@@ -41,18 +41,19 @@ A **lane** is an ordered chain of tickets linked by blocked-by edges that land s
 
 **Spawn & brief each implementer:**
 
-1. Run `git fetch`, then create a fresh worktree and branch `<ticket>-<slug>` cut from `origin/<default>` (or from its in-lane blocker's branch when stacking, targeting that branch for its PR).
-2. Spawn a fresh implementer in that worktree with a brief containing:
-   - The resolved code host, ticket link/details, agreed seams, and lane plan.
-   - **What to run**: `landing`'s **Start** and **Build**, then `validating-ui` (using the PR's target as the fixed point) if the diff changes UI. Stop there even if an open PR exists, and report back the branch, head SHA, any UI report, evidence directory, and open UI blockers.
-   - **Fix rounds**: fix findings and check failures you send back, rerunning `validating-ui` only on surfaces touched by UI fixes, and report each fix.
-   - **Hard boundaries**: hold every push until you confirm the diff passed review and name the approved head SHA (when you can't read its worktree, push each head for review to `wip/<ticket>` instead, for you to fetch); then run **Open the PR** pushing that exact head to its branch (leaving the review report to you). **Never merge.**
-   - **Escalations & friction**: bring decisions that would escalate to you (you make the call), and attach new friction log entries (`closing-the-loop`) to every report. Keep one combined friction log for the run (not persisted across reruns).
+For each ready ticket, spawn a fresh implementer in its own worktree on a new branch `<ticket>-<slug>`, cut from `origin/<default>` right after a `git fetch`, or from its in-lane blocker's branch when stacking (targeting that branch for its PR). Brief it with:
+
+- The resolved code host, ticket link/details, agreed seams, and lane plan.
+- **What to run**: `landing`'s **Start** and **Build**, then `validating-ui` (using the PR's target as the fixed point) if the diff changes UI. Stop there even if an open PR exists, and report back the branch, head SHA, any UI report, evidence directory, and open UI blockers.
+- **Fix rounds**: fix findings and check failures you send back, rerunning `validating-ui` only on surfaces touched by UI fixes, and report each fix.
+- **Hard boundaries**: hold every push until you confirm the diff passed review and name the approved head SHA (when you can't read its worktree, push each head for review to `wip/<ticket>` instead, for you to fetch); then run **Open the PR** pushing that exact head to its branch (leaving the review report to you). **Never merge.**
+- **Escalations & friction**: bring decisions that would escalate to you (you make the call), and attach new friction log entries (`closing-the-loop`) to every report.
 
 **Orchestrator loop:**
 
 - Run `landing`'s **Review** yourself on every branch and fix an implementer reports (reusing the implementer's `validating-ui` results rather than rerunning, since UI fixes belong in its worktree).
 - Once the implementer pushes the reviewed head, post the review report and run `landing`'s **Pass checks** and **Merge**, routing blocking findings and check failures back to the implementer.
+- Keep one combined friction log for the run, combining implementers' entries with your own entries from review, checks, and merges. The log isn't run state: a rerun starts its own.
 
 **Restack a stacked child** (before merging the PR it stacks on; wait until the child's implementer is idle, then work in the child's worktree):
 

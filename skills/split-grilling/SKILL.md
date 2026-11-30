@@ -24,7 +24,7 @@ Any decision that straddles the line is **architecture**.
 Run `grilling` rounds with the user, asking only the architecture on the frontier, and **stop after each round to wait for their answers**:
 
 - If an architecture question waits on a detail: decide that detail yourself, state it in the round, and carry it into the ledger as a decision. If that detail passes `escalating-to-user`'s escalation tests, ask it in the round instead.
-- If using `subagent-grilling` without a named model: fold the interviewee model confirmation into the first round so the detail phase starts without pausing.
+- If using `subagent-grilling` without a named model and the harness offers a choice: fold the interviewee model confirmation into the first round so the detail phase starts without pausing.
 
 Done when every architecture question on the tree is answered. Do not start the detail phase while architecture remains open.
 
@@ -48,4 +48,4 @@ Every answer the user gives — in a round or to an escalation — joins their s
 
 ## 4. Present the ledger
 
-Present the detail skill's ledger with `## 🗣️ Settled with you` placed immediately before `## 🌳 Decisions` (`## 🙋 Need you` → `## 👀 Worth a glance` → `## 🗣️ Settled with you` → `## 🌳 Decisions`). Number the user's answers by path like decisions (**A1**, **A1.1**) so they can revise one by ID.
+Present the detail skill's ledger with a `## 🗣️ Settled with you` section placed immediately before its `## 🌳 Decisions`: the user's answers, numbered by path like the decisions (**A1**, **A1.1**), so they can revise one by ID.

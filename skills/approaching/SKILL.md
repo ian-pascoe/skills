@@ -5,7 +5,7 @@ description: Take a change to a reviewed PR with passing checks, stopping short 
 
 Bring the **change** the user approved **on approach**: built, PR open, current diff passed review, current head passed checks, waiting only for a person's **sign-off**.
 
-Run `landing` as written through **Start**, **Build**, **Review**, **Open the PR**, and **Pass checks** — keeping its friction log, 3-cycle cap, and escalations. Replace its **Merge** phase with **Stop at sign-off** below.
+Run `landing` as written through **Start**, **Build**, **Review**, **Open the PR**, and **Pass checks** — keeping its friction log, cycles, and escalations. Replace its **Merge** phase with **Stop at sign-off** below.
 
 ## Stop at sign-off
 
@@ -21,7 +21,7 @@ Done when every gate except approvals holds, or the change is held with its esca
 ## Retro and ledger
 
 1. Run `closing-the-loop` on the friction log with no current scope, as in `landing`'s **Retro**.
-2. Present `landing`'s ledger with **on approach** in place of landed:
-   - PR link and exact head SHA that passed review and checks.
-   - Every provisional answer the PR rests on (the user's sign-off settles them).
-   - How to land after sign-off: merge on the host, or run `landing` on the branch, which resumes at **Pass checks** and merges once gates hold. Note that reviewer threads raised in the meantime go to `addressing-pr-review`.
+2. Present all of `landing`'s ledger with **on approach** in place of landed, additionally including:
+   - the PR link and exact head SHA that passed review and checks;
+   - every provisional answer the PR rests on (the user's sign-off settles them);
+   - how to land after sign-off: merge on the host, or run `landing` on the branch, which resumes at **Pass checks** and merges once gates hold. Note that reviewer threads raised in the meantime go to `addressing-pr-review`.

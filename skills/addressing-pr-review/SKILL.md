@@ -12,7 +12,7 @@ Address every unresolved **finding** on the current branch's PR: every unresolve
 3. Pull the PR's head into the current checkout if it is behind.
 4. Collect every finding on the current head:
    - All unresolved review threads, outdated ones included (**Review threads**).
-   - All top-level comments, review bodies, and blocking verdicts (**List comments**, **Blocking verdicts**). A blocking verdict counts while it stands; a comment or review body counts while it still applies to the current head and no reply has settled it.
+   - All top-level comments, review bodies, and blocking verdicts (**List comments**, **Blocking verdicts**) for changes asked for outside any thread. A blocking verdict counts while it stands; a comment or review body counts while it still applies to the current head and no reply has settled it.
 
 Done when every unresolved thread and every outside-thread finding is on your list.
 
@@ -21,7 +21,7 @@ Done when every unresolved thread and every outside-thread finding is on your li
 Read the code each finding points at on the current head, then act strictly by author:
 
 - **The user** (**Who am I**): act on it.
-- **A bot**: fix it if valid; otherwise dismiss it with a reply stating the reason. Do not blindly implement noisy or wrong bot suggestions.
+- **A bot**: fix it, or dismiss it with a reply stating the reason.
 - **Another person**: fix it when you agree; when you disagree, leave the thread open and raise it with the user.
 
 After applying fixes:

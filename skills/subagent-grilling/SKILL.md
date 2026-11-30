@@ -36,8 +36,8 @@ Send each frontier round to the interviewee in place of the user. On every reply
 3. **Own the escalation call.** Run every answer through `escalating-to-user`'s tests yourself, whether flagged or not, since you hold the user's context. Treat an escalated answer as your provisional recommendation and tell the interviewee it is provisional.
 4. **Expand and repeat.** Add child decisions unblocked by the round, recompute the frontier, and send the next round.
 
-Done when the frontier is empty: every branch is decided or escalated, no thin answers remain unchallenged, and every **RESEARCH** flag is settled.
+Done when the frontier is empty, no thin answers remain unchallenged, and every **RESEARCH** flag is settled.
 
 ## 4. Present the ledger
 
-Present `escalating-to-user`'s ledger with the design tree as its `## 🌳 Decisions`. When the user replies with answers and overrides, send them to the interviewee as settled and reopen the subtrees they change in new rounds.
+Present the ledger with the design tree as its decisions. When the user replies with answers and overrides, send them to the interviewee as settled and reopen the subtrees they change in new rounds.
