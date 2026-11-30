@@ -1,5 +1,13 @@
 # @ian-pascoe/skills
 
+## 0.8.3
+
+### Patch Changes
+
+- [#30](https://github.com/ian-pascoe/skills/pull/30) [`cf5fe03`](https://github.com/ian-pascoe/skills/commit/cf5fe03f609a51c599977abe337af747329bcb35) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Tightened all core skills (`escalating-to-user`, `internal-grilling`, `subagent-grilling`, `split-grilling`, `code-host`, `addressing-pr-review`, `landing`, `approaching`, `lane-landing`, `validating-ui`, and `closing-the-loop`) and `setup-ian-pascoe-skills` for more reliable execution on Gemini 4 Neon: clearer step-by-step structure, explicit confirmation and stop gates, checklist subagent briefs, and native harness PR and check-watching tool support in `code-host` when those tools preserve the reference's safety guards.
+
+- [#30](https://github.com/ian-pascoe/skills/pull/30) [`cf5fe03`](https://github.com/ian-pascoe/skills/commit/cf5fe03f609a51c599977abe337af747329bcb35) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - `split-grilling` (and its `grill-us` and `grill-us-with-docs` wrappers): can now use `subagent-grilling` instead of `internal-grilling` for the detail phase when you ask for a subagent or name a model for it (for example, `$grill-us-with-docs <model>` or "grill us using a subagent").
+
 ## 0.8.2
 
 ### Patch Changes
