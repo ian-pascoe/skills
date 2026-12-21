@@ -19,9 +19,9 @@ Screenshots and demos reach the PR through the code host: each code host referen
 ## Consequences
 
 - In a repo with a UI, `setup-ian-pascoe-skills` checks for `impeccable` and runs its `init`, so `audit` and `critique` read a `PRODUCT.md` the user confirmed rather than guessing the product from the code.
-- A desktop app on a non-web toolkit skips `audit` and `critique`, since `impeccable` reaches desktop windows only over CDP, reviews a web view without CDP from source, and its native path covers only mobile platforms; `agent-desktop` still drives its walk, screenshots, and demo, and the hand back names the skip.
+- A non-web desktop app or a terminal app skips `audit` and `critique`, since `impeccable` reaches desktop windows only over CDP and its native path covers only mobile platforms; `agent-desktop` (for desktop apps, or terminal apps in a GUI terminal window) and `terminal-control` (preferred for terminal apps in a real PTY) still drive their walk, capture base and head screenshots for direct visual inspection, and record their demo, and the hand back names the skip. A webview desktop app without CDP passes `agent-desktop` head screenshots to `impeccable` alongside its source.
 - A missing prerequisite skips only the part that needs it, and the hand back names it.
-- Landing needs `impeccable`, a driver (`agent-browser` or `agent-desktop`), and `ffmpeg` only in repos whose changes touch UI.
+- Landing needs `impeccable`, a driver (`agent-browser`, `agent-desktop`, or `terminal-control`), and `ffmpeg` only in repos whose changes touch UI.
 - In `lane-landing`, each implementer runs `validating-ui` after Build, since its fixes belong in the implementer's worktree, and the orchestrator's review takes its results.
 - `critique` spawns its own two assessments where its subagent can; where it can't, it runs its delegated, single-context path and says so.
 - Validation starts the app twice, so it needs a free port and its own driver session when lanes run in parallel.

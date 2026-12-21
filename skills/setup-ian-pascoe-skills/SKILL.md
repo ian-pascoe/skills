@@ -16,7 +16,7 @@ npx skills@latest add mattpocock/skills --skill <missing skills> [-g] -y
 
 Run it once the user agrees; otherwise leave the command with them and carry on.
 
-2. **UI prerequisites (only if the repo has a UI)**: the repo **has a UI** when it builds something a user sees (web pages, or a desktop or mobile app; ask the user if unclear). Only then do these skills need pbakaus's `impeccable` (for `validating-ui` and step 4), a driver (`agent-browser` for web/Electron, `agent-desktop` for native desktop), and `ffmpeg` for demos. Handle missing ones the same way, using the install commands in the `ian-pascoe/skills` README's UI validation section.
+2. **UI prerequisites (only if the repo has a UI)**: the repo **has a UI** when it builds something a user sees (web pages, or a desktop, terminal, or mobile app; ask the user if unclear). Only then do these skills need a driver (`agent-browser` for web/Electron, `agent-desktop` for desktop apps, `terminal-control` or `agent-desktop` for terminal apps), `ffmpeg` for demos, and — for web, Electron, webview, or mobile UIs — pbakaus's `impeccable` (for `validating-ui` and step 4). Handle missing ones the same way, using the install commands in the `ian-pascoe/skills` README's UI validation section.
 
 3. **Tracker doc gate**: read `docs/agents/issue-tracker.md`. **If it is missing, stop** and tell the user to run `setup-matt-pocock-skills` first (installing it the same way if missing), then rerun this skill — its tracker doc and `## Agent skills` block are required.
 
@@ -61,7 +61,7 @@ Done when both are written as the user confirmed or edited them.
 
 ## 4. Capture product context
 
-- **No UI**: skip this step.
+- **No UI, or non-web desktop / terminal UI only**: skip this step.
 - **UI present, `impeccable` missing**: leave this step with the user, naming the install command from step 1.
 - **UI present, `impeccable` installed**: run `impeccable`'s `init` to interview the user about users, purpose, and constraints and write `PRODUCT.md` (read by `audit` and `critique` during `validating-ui`; on a rerun it asks only what has gone stale).
 
