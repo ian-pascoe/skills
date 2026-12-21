@@ -35,7 +35,7 @@ Skills here may depend on each other; when installing single skills with `--skil
 | [`land-tickets`](skills/land-tickets/SKILL.md)                         | user          | Runs `lane-landing`.                                                                                                                                                                                                                                                | `lane-landing`                                                                                                                                         |
 | [`addressing-pr-review`](skills/addressing-pr-review/SKILL.md)         | agent or user | Addresses the unresolved review feedback on the current branch's PR, then commits and pushes the fixes.                                                                                                                                                             | `code-host`                                                                                                                                            |
 | [`address-pr-review`](skills/address-pr-review/SKILL.md)               | user          | Runs `addressing-pr-review`.                                                                                                                                                                                                                                        | `addressing-pr-review`                                                                                                                                 |
-| [`setup-ian-pascoe-skills`](skills/setup-ian-pascoe-skills/SKILL.md)   | user          | Checks the prerequisites, records the repo's code host and merge method for `code-host` and the landing skills, and, in a repo with a UI, runs `impeccable`'s `init` to capture its product context.                                                                | [`setup-matt-pocock-skills`](#setup), `code-host`, [`impeccable` for repos with a UI](#ui-validation)                                                  |
+| [`setup-ian-pascoe-skills`](skills/setup-ian-pascoe-skills/SKILL.md)   | user          | Checks the prerequisites, records the repo's code host and merge method for `code-host` and the landing skills, and, where `impeccable` applies (web, Electron, webview desktop, or mobile UI), runs `impeccable`'s `init` to capture product context.              | [`setup-matt-pocock-skills`](#setup), `code-host`, [`impeccable` where applicable](#ui-validation)                                                     |
 
 ## Prerequisites
 
@@ -111,7 +111,7 @@ cargo install terminal-control
 
 Recording demos and converting them to GIFs takes [`ffmpeg`](https://ffmpeg.org) on `PATH`, with the `libvpx` and `libx264` encoders.
 
-`setup-ian-pascoe-skills` runs `impeccable`'s `init` to write the `PRODUCT.md` that its `audit` and `critique` read. Repos without a UI need none of these.
+For web, Electron, webview desktop, and mobile UIs, `setup-ian-pascoe-skills` runs `impeccable`'s `init` to write the `PRODUCT.md` that its `audit` and `critique` read. Repos without a UI need none of these.
 
 ### Persistent subagents
 
@@ -125,7 +125,7 @@ In each repo you use these skills in, run [`/setup-matt-pocock-skills`](https://
 npx skills@latest add mattpocock/skills --skill setup-matt-pocock-skills
 ```
 
-The second checks the prerequisites, records the repo's code host config, `docs/agents/code-host.md`, and, in a repo with a UI, runs `impeccable`'s `init`, which interviews you about the product and writes `PRODUCT.md`. Without it the landing skills still work, detecting the code host on every run, and `validating-ui` reviews without product context.
+The second checks the prerequisites, records the repo's code host config, `docs/agents/code-host.md`, and, where `impeccable` applies (web, Electron, webview desktop, or mobile UI), runs `impeccable`'s `init`, which interviews you about the product and writes `PRODUCT.md`. Without it the landing skills still work, detecting the code host on every run, and `validating-ui` reviews without product context.
 
 ## License
 

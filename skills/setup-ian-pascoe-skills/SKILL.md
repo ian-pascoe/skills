@@ -62,10 +62,10 @@ Done when both are written as the user confirmed or edited them.
 ## 4. Capture product context
 
 - **No UI, or non-web desktop / terminal UI only**: skip this step.
-- **UI present, `impeccable` missing**: leave this step with the user, naming the install command from step 1.
-- **UI present, `impeccable` installed**: run `impeccable`'s `init` to interview the user about users, purpose, and constraints and write `PRODUCT.md` (read by `audit` and `critique` during `validating-ui`; on a rerun it asks only what has gone stale).
+- **Web, Electron, webview desktop, or mobile UI, `impeccable` missing**: leave this step with the user, naming the install command from step 1.
+- **Web, Electron, webview desktop, or mobile UI, `impeccable` installed**: run `impeccable`'s `init` to interview the user about users, purpose, and constraints and write `PRODUCT.md` (read by `audit` and `critique` during `validating-ui`; on a rerun it asks only what has gone stale).
 
-Done when the repo has no UI, `PRODUCT.md` holds the confirmed product record, or the step is left with the user.
+Done when this step is skipped, `PRODUCT.md` holds the confirmed product record, or the step is left with the user.
 
 ## 5. Report
 

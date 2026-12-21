@@ -1,6 +1,6 @@
 ---
 name: validating-ui
-description: Visually validate a change's web, desktop, or terminal UI with agent-browser, agent-desktop, and terminal-control (plus impeccable where it applies), fix what's worth fixing, then capture before-and-after screenshots and a demo. Use when a change touches what users see, or when another skill names it.
+description: Visually validate a change's web, desktop, or terminal UI, fix what's worth fixing, then capture before-and-after screenshots and a demo. Use when a change touches what users see, or when another skill names it.
 ---
 
 Validate the UI a change touches: run each **surface** it changes at the fixed point and at its head, visually validate each rendered surface with `agent-browser` (web pages and Electron apps), `agent-desktop` (desktop apps, and terminal apps in a GUI terminal window), or `terminal-control` (terminal apps in a real PTY), have `impeccable`'s `audit` and `critique` review the head in subagents where `impeccable` applies, fix the **UI findings** worth fixing, then capture final **evidence** — screenshots of the base and the fixed head plus a **demo** of the change working — and hand it all back. Decide under `escalating-to-user`; each skill holds except where this one overrides it.
@@ -17,13 +17,19 @@ Done when every changed file that renders maps to a surface, or to a reason it s
 
 Pick a **driver** for each surface and load its skill and CLI guide before its first command:
 
-- **Web page, or Electron app**: `agent-browser` (`agent-browser skills get core`, plus `agent-browser skills get electron` for Electron).
-- **Desktop app** (native toolkits such as AppKit, SwiftUI, WPF, GTK, Qt, or GPUI, or a webview desktop app without CDP such as Tauri on macOS or Linux): `agent-desktop` (`agent-desktop skills get desktop` and `agent-desktop skills get platform`). Check `agent-desktop status` first; honor its headless-by-default rule.
-  - A webview desktop app without CDP passes `agent-desktop` head screenshots to `impeccable` in step 3 alongside its source.
-  - A non-web desktop toolkit has no `impeccable` path: skip step 3 (name the skip in the hand back) and validate visually through `agent-desktop` in step 4.
-- **Terminal app** (TUI, REPL, interactive/formatted CLI, or OpenTUI app): prefer `terminal-control` (`termctrl`, loading the `terminal-control` skill), running named headless sessions in a real PTY with explicit `--cols`/`--rows` (and `--host opentui` for OpenTUI apps). Use `agent-desktop` (`agent-desktop skills get desktop` and `agent-desktop skills get platform`) when `terminal-control` isn't installed or when validating rendering inside a specific GUI terminal emulator: run each instance in its own dedicated terminal window with a distinct window title so `agent-desktop list-windows` pins its `--window-id` without touching the user's own terminal (attaching a dedicated `tmux` session where available so `tmux send-keys` and `tmux capture-pane` run headlessly while `agent-desktop` sizes and screenshots the window; otherwise drive through `agent-desktop` directly and escalate if an interaction needs `--headed`).
-  - Terminal UIs have no `impeccable` path: skip step 3 (name the skip in the hand back) and validate visually in step 4.
-- **Native mobile app**: no driver; `impeccable` reviews it from source, on its native path.
+| Surface                                                                           | Driver & guide                                                                 | Step 3 (`impeccable`)                                                 | Default shipped sizes                                     | Demo capture                                                                                                                                                                                                   |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web page or Electron app                                                          | `agent-browser` (`skills get core`, plus `electron` for Electron)              | Live URL or CDP                                                       | `1440×900` and `390×844` (web); default window (Electron) | `record start` (`.mp4`, `--cursor`), then `record stop`                                                                                                                                                        |
+| Desktop app (native toolkit, or webview without CDP such as Tauri on macOS/Linux) | `agent-desktop` (`skills get desktop` and `skills get platform`)               | Webview without CDP: source + head screenshots; non-web toolkit: skip | Default window (plus resized/compact states touched)      | `ffmpeg` OS grabber on window bounds (`avfoundation` cropped at `list-displays` scale, `gdigrab`, or `x11grab`), or 1 fps slideshow of step screenshots where screen recording is unavailable (note slideshow) |
+| Terminal app (TUI, REPL, interactive/formatted CLI, or OpenTUI app)               | `terminal-control` (`termctrl`, primary); `agent-desktop` fallback (see below) | Skip                                                                  | `120×40` and `80×24` cols×rows                            | `termctrl` `--record` → `video` (add `--pointer-overlay` for mouse-driven TUIs; remove `.termctrl` after export); `agent-desktop` fallback uses the desktop row                                                |
+| Native mobile app                                                                 | None                                                                           | Source (native path)                                                  | —                                                         | —                                                                                                                                                                                                              |
+
+Driver rules not in their own guides:
+
+- **`agent-desktop`**: check `agent-desktop status` first and honor its headless-by-default rule. On Wayland, per-window capture is unsupported; follow the platform guide's display capture path.
+- **Terminal app `agent-desktop` fallback** (when `terminal-control` isn't installed or when validating rendering inside a specific GUI terminal emulator): launch each instance in its own dedicated GUI terminal window with a distinct title so `list-windows` pins its `--window-id` without touching the user's own terminal. Where `tmux` is available, attach a dedicated `tmux` session inside that window so `tmux send-keys` and `tmux capture-pane` run headlessly while `agent-desktop` sizes and screenshots the window; otherwise drive through `agent-desktop` directly and escalate if an interaction needs `--headed`.
+
+**Evidence directory:** write screenshots and demos outside the repo in a branch-named directory under the system temp directory as `<surface>-<size>-<base|head>.png` and `<flow>-demo.mp4` so they never enter commits.
 
 **Missing prerequisites** skip only the part that needs them (name each in the hand back with its install command from the `ian-pascoe/skills` README's UI validation section, and log it):
 
@@ -34,21 +40,21 @@ Pick a **driver** for each surface and load its skill and CLI guide before its f
 **Launch head and base:**
 
 1. Start the head in the current checkout and the base in a temporary worktree at the merge base with the fixed point (skip base for a new surface).
-2. Use the repo's own start command (scripts, README, or `AGENTS.md`): run in the background (or in a named `termctrl` session / dedicated terminal window for terminal apps), tee logs to a file, record how to stop it, pick a free port and your own driver session (`agent-browser --session`, `agent-desktop session start`, or unique `termctrl` session names / `tmux` sessions and window titles), and seed identical state in both.
+2. Use the repo's own start command (scripts, README, or `AGENTS.md`): run in the background (or in its driver's isolated session/window), tee logs to a file, record how to stop it, pick a free port and your own isolated driver session (other runs may share the machine), and seed identical state in both.
 3. Any surface you can't run is **unrendered**: `impeccable` reviews it from source where applicable, its base comes from committed visual-regression goldens or screenshot fixtures if the repo has them, and you log it.
 
 Done when each surface runs at its head, and at its base unless it is new, or is unrendered with the reason.
 
 ## 3. Audit and critique
 
-For every surface `impeccable` covers (web, Electron, webview desktop, or mobile), run `impeccable`'s `audit`, then its `critique`, each in a **fresh subagent** so neither sees the other's findings. Without a subagent tool, run each in turn yourself and note that in the hand back. Skip surfaces `impeccable` has no path for (non-web desktop apps and terminal apps) and note the skip in the hand back.
+For every surface whose step-2 driver row uses `impeccable`, run `impeccable`'s `audit`, then its `critique`, each in a **fresh subagent** so neither sees the other's findings. Without a subagent tool, run each in turn yourself and note that in the hand back. Note every skipped surface in the hand back.
 
-For a webview desktop app without CDP, capture head screenshots at its shipped sizes with `agent-desktop screenshot --window-id <id>` first (into the evidence directory defined in step 4) so `audit` and `critique` inspect rendered pixels alongside the source.
+For a webview desktop app without CDP, capture head screenshots at its shipped sizes with `agent-desktop` into the evidence directory first so `audit` and `critique` inspect rendered pixels alongside the source.
 
 Brief each subagent with:
 
 - Working directory, the `impeccable` skill's path, and the command (`audit` or `critique`).
-- Each surface's source paths, its live URL or CDP target at the head where reachable (or its `agent-desktop` head screenshot paths for a webview desktop app without CDP), and the sizes it ships at.
+- Each surface's source paths, its live URL or CDP target at the head where reachable (or its head screenshot paths for a webview desktop app without CDP), and the sizes it ships at.
 - **Strict rules**:
   - Save no report files and ask the user nothing: `audit` skips Save the Report and Recommended Actions; `critique` skips Persist the Snapshot and Ask the User, ends with `Questions skipped: run by validating-ui`, and spawns its two assessments where possible (falling back to read-only or delegated only where it can't).
   - Return the full report with every finding's severity, location, and evidence.
@@ -60,11 +66,9 @@ Done when both reports are back for every surface `impeccable` covers, and every
 
 ## 4. Inspect and triage
 
-1. **Interactive walk**: At the head, drive each rendered surface with its driver (`agent-browser` for web/Electron; `agent-desktop` for desktop apps; `terminal-control` via `termctrl send`/`mouse`/`wait`/`show`, or `agent-desktop` with `tmux` where used, for terminal apps). Walk each interaction the change adds or alters, check each acceptance criterion the spec sets for the UI, and note each runtime error, console error, and failed request the head adds.
-2. **Visual inspection**: For every rendered surface — web, desktop, and terminal — capture base and head screenshots in the same state at every size it ships at using its driver (`agent-browser screenshot`, `agent-desktop screenshot --window-id <id>`, or `termctrl save <name> --format png --out <path>`), then **read and visually inspect every screenshot image directly** (comparing head beside base where base exists):
-   - **Shipped sizes** (defaults when the repo specifies none): `1440×900` and `390×844` for responsive web; default window size (plus any resized/compact state the change touches) for desktop apps; standard (`120×40` cols×rows) and narrow (`80×24` cols×rows) terminal sizes for terminal apps (sized consistently for base and head via `termctrl start --cols/--rows` or `termctrl resize`, or terminal geometry flags / `agent-desktop resize-window`).
-   - **Evidence directory**: write screenshots outside the repo in a branch-named directory under the system temp directory as `<surface>-<size>-<base|head>.png` so they never enter commits.
-   - **What to check in the pixels**: broken layout, overlap, overflow, clipped or truncated text, misaligned columns or controls, contrast or theme/ANSI color regressions, corrupted box-drawing/borders/glyphs or wrapping (especially in terminal apps), broken visual hierarchy, and unintended visual diffs against the base.
+1. **Interactive walk**: At the head, drive each rendered surface with its driver. Walk each interaction the change adds or alters, check each acceptance criterion the spec sets for the UI, and note each runtime error, console error, and failed request the head adds.
+2. **Visual inspection**: For every rendered surface, capture base and head screenshots in the same state at every shipped size into the evidence directory using its driver (reusing any head screenshots already captured in step 3), then **read and visually inspect every screenshot image directly**, comparing head beside base where base exists:
+   - Check the rendered pixels for: broken layout, overlap, overflow, clipped or truncated text, misaligned columns or controls, contrast, theme, or ANSI color defects, corrupted box-drawing/borders/glyphs or wrapping (especially in terminal apps), broken visual hierarchy, and unintended visual diffs against the base.
    - Record every visual defect you find as a UI finding with severity (`P0`–`P3`), surface/size, and the screenshot path as evidence.
 3. **Classify every finding** — from `impeccable`'s reports, the interactive walk, and visual inspection — against the base:
 
@@ -96,23 +100,20 @@ Capture from the fixed head (restarting the app if it doesn't hot-reload).
 
 **Screenshots:**
 
-- Recapture every head screenshot (`<surface>-<size>-head.png`) touched by step 5 fixes using its driver (`agent-browser screenshot`, `agent-desktop screenshot --window-id <id>`, or `termctrl save <name> --format png --out <path>`) and **re-inspect the updated images** to verify each fixed visual finding is gone. Keep base screenshots and unaffected head screenshots already captured in step 4.
+- Recapture every head screenshot (`<surface>-<size>-head.png`) touched by step 5 fixes using its driver and **re-inspect the updated images** to verify each fixed visual finding is gone. Keep base screenshots and unaffected head screenshots already captured in step 4.
 - If re-inspection shows a blocker still present, leave that blocker open.
 
 **Demo:**
 
-- Record one short video per independent flow at the fixed head (main flow per spec, start state to final result, main size), saved beside the screenshots as `<flow>-demo.mp4`.
+- Record one short video per independent flow at the fixed head (main flow per spec, start state to final result, main size), saved beside the screenshots as `<flow>-demo.mp4`, using the surface's driver demo capture from step 2 (needs `ffmpeg`).
 - Walk the flow once unrecorded to verify the steps, then record in one go under 30 seconds, paced for a human viewer (wait for steps to settle and hold on the final result).
-- `agent-browser`: `record start` with an `.mp4` path and `--cursor`, then `record stop` (needs `ffmpeg`).
-- `terminal-control`: record the clean pass with `termctrl start <name> --record <path>.termctrl`, stop the session, export with `termctrl video <path>.termctrl --out <flow>-demo.mp4` (add `--pointer-overlay` for mouse-driven TUIs; needs `ffmpeg`), and remove the temporary `.termctrl` recording afterward.
-- `agent-desktop` (desktop apps, or terminal apps in a GUI terminal window — no built-in recorder): record window bounds (from `list-windows` or `get --property bounds`) with `ffmpeg`'s OS grabber — `avfoundation` on macOS (crop display capture to bounds at display scale from `list-displays`), `gdigrab` on Windows, `x11grab` on Linux/X11. Where screen recording is unavailable (such as Wayland), screenshot each step with `agent-desktop screenshot --window-id <id>` and stitch into a 1 fps `.mp4`, noting it is a slideshow.
 - A demo that shows a failure (error, stuck state, no-op step) is an open blocker, not a demo — record the demo after fixing it.
 
 Done when every rendered surface has verified base and fixed-head screenshots at every shipped size, and each flow has a clean start-to-finish demo or an open blocker in its place.
 
 ## 7. Hand back
 
-Stop every app, `termctrl` session, dedicated terminal window, and `tmux` session you started, remove the base worktree, and close your driver sessions, keeping the evidence directory. Then return:
+Stop every app and every driver session or dedicated window (including any `termctrl` or `tmux` session) you started, and remove the base worktree, keeping the evidence directory. Then return:
 
 - the evidence directory, with each surface's base and head screenshots by size, and each demo;
 - each surface's audit and critique scores, or why it has none;
@@ -122,7 +123,7 @@ Stop every app, `termctrl` session, dedicated terminal window, and `tmux` sessio
 
 The caller treats an open blocker as a blocking finding, and can rerun this skill on just the surfaces its later fixes touch. Run alone, show the user each surface's head beside its base and each demo, as media where the harness can display them, otherwise by path, and offer to post the UI report on the branch's open PR.
 
-Done when every app, `termctrl` session, terminal window, `tmux` session, and driver session you started is stopped, the base worktree is removed, and every item above is with the caller, or with the user run alone.
+Done when every started process, window, and session is stopped, the base worktree is removed, and every item above is with the caller, or with the user run alone.
 
 ## Post the UI report
 
