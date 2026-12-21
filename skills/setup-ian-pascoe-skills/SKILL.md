@@ -1,10 +1,10 @@
 ---
 name: setup-ian-pascoe-skills
-description: Configure this repo for Ian Pascoe's skills, checking their prerequisites, recording its code host, and, when it has a UI, capturing its product context with impeccable. Run once per repo, after setup-matt-pocock-skills.
+description: Configure this repo for Ian Pascoe's skills, checking their prerequisites, recording its code host, and, where impeccable applies, capturing its product context. Run once per repo, after setup-matt-pocock-skills.
 disable-model-invocation: true
 ---
 
-Configure this repo for the skills from `ian-pascoe/skills`: check their prerequisites, write the repo's **code host config**, `docs/agents/code-host.md`, which `code-host` reads before detecting the host itself, then, when the repo has a UI, capture its product context with `impeccable`'s `init`.
+Configure this repo for the skills from `ian-pascoe/skills`: check their prerequisites, write the repo's **code host config**, `docs/agents/code-host.md`, which `code-host` reads before detecting the host itself, then, where `impeccable` applies (web, Electron, webview desktop, or mobile UI), capture its product context with `impeccable`'s `init`.
 
 ## 1. Check prerequisites
 
