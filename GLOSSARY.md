@@ -113,7 +113,7 @@ _Avoid_: current work, in-scope work
 ## UI validation
 
 **Surface**:
-One place a user sees, such as a page, screen, window, or component, in the state that shows it.
+One place a user sees, such as a page, screen, window, terminal view, or component, in the state that shows it.
 _Avoid_: view, screen (for the general term), page
 
 **Evidence**:
@@ -125,7 +125,7 @@ A short video `validating-ui` records of the change's main flow working at the h
 _Avoid_: recording, walkthrough, screencast
 
 **UI finding**:
-A problem `validating-ui` finds on a surface, from impeccable's audit or critique or from running it; blocking or advisory.
+A problem `validating-ui` finds on a surface, from impeccable's audit or critique, interactive checks, or visual inspection of rendered screenshots; blocking or advisory.
 _Avoid_: design issue, visual bug
 
 **UI report**:
