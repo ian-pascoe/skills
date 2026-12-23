@@ -47,14 +47,3 @@ Take the merge method from `docs/agents/code-host.md` too, if listed and it name
 Verify that the host's tool or token works and that you can push to the remote — or learn push access on the first push where the host can't check ahead of time (**Detect & auth**).
 
 Done when you hold one reference whose tool works and can push (plus the config's merge method, if taken); or can name exactly what is missing: no remote, a stale code host config, an ambiguous host, an uncovered host or edition, missing auth, or no push access.
-
-## Harness tools (T3 Code)
-
-When T3 Code MCP tools are present in the harness, call them directly to skip `tool_search` round-trips wherever they preserve the reference's semantics and safety guards (fall back to the reference for uncovered operations):
-
-- `pull_request_read` — read PR status, head SHA, checks, and reviews.
-- `link_pull_request` — link a created, resumed, or pushed PR URL to the session.
-- `watch_pull_request` / `unwatch_pull_request` — watch a PR for check or review updates instead of polling; unwatch before handback.
-- `pull_request_merge` — merge through the host's merge rules, passing the merge method and pinned head SHA.
-- `link_issue` — link an issue taken on or filed.
-- `t3_thread_read` / `t3_thread_send` — inspect or message an existing subagent or sibling thread.
