@@ -28,7 +28,7 @@ Each entry names its moment (commit, check, finding, or tool call) and what it c
 ## Steps
 
 1. **Check the friction log.** If it is empty, report that the run was smooth and **stop**.
-2. **Load reference.** Run `writing-for-agents` for steering-file and skill guidance.
+2. **Load reference when needed.** Load `writing-for-agents` on demand during **Diagnose** only when a friction entry proposes a **Steering files** or skill change; skip it otherwise.
 3. **Diagnose.** For each entry, identify the environmental cause and the preventing change in one of the **Categories** below, placed per **Where changes go**. Done when every entry has a candidate fix or a reason it has none.
 4. **Triage.** Hold every candidate to **The bar** below, and record each one that misses as a decision naming the test it failed. Done when every candidate is kept or dropped.
 5. **Route.** Route each kept fix under **Routes** below and act on it. Done when every kept fix is made or handed back, filed, escalated, or drafted.

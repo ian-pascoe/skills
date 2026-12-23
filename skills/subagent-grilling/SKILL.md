@@ -11,8 +11,8 @@ If the user already named a model or the harness offers no choice, skip this ste
 
 Otherwise:
 
-1. List the available models or configured roles.
-2. Recommend the strongest at design reasoning with high effort, worded so "yes" accepts.
+1. Check `~/.config/agents/subagent-models.md` (when present) alongside the available models or configured roles.
+2. Recommend the strongest at design reasoning with high effort (matching the deep-planning tier in `~/.config/agents/subagent-models.md` when present), worded so "yes" accepts.
 3. **Stop and wait for the user's reply before spawning anything.**
 
 ## 2. Brief the interviewee

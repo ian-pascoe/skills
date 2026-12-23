@@ -26,7 +26,7 @@ A **lane** is an ordered chain of tickets linked by blocked-by edges that land s
    - excluded tickets and why;
    - open PRs being resumed;
    - merge method (squash, merge commit, or rebase — already settled when `code-host` found one in the code host config);
-   - implementer model (default: harness's implementation tier);
+   - implementer and reviewer models and effort tiers (per `~/.config/agents/subagent-models.md` where present; default: harness's implementation and review tiers);
    - lane cap (default: three lanes building at once).
 
 **Hard stop — wait for the user to confirm the plan before spawning any implementer.**
@@ -41,10 +41,11 @@ A **lane** is an ordered chain of tickets linked by blocked-by edges that land s
 
 **Spawn & brief each implementer:**
 
-For each ready ticket, spawn a fresh implementer in its own worktree on a new branch `<ticket>-<slug>`, cut from `origin/<default>` right after a `git fetch`, or from its in-lane blocker's branch when stacking (targeting that branch for its PR). Brief it with:
+For each ready ticket, spawn a fresh implementer (selecting implementer and reviewer models and effort tiers per `~/.config/agents/subagent-models.md` where present) in its own worktree on a new branch `<ticket>-<slug>`, cut from `origin/<default>` right after a `git fetch`, or from its in-lane blocker's branch when stacking (targeting that branch for its PR). Brief it with:
 
 - The resolved code host, ticket link/details, agreed seams, and lane plan.
 - **What to run**: `landing`'s **Start** and **Build**, then `validating-ui` (using the PR's target as the fixed point) if the diff changes UI. Stop there even if an open PR exists, and report back the branch, head SHA, any UI report, evidence directory, and open UI blockers.
+- **Machine resources**: verify with targeted checks only — touched test files (one per run), single-package typecheck, and lint/format on changed files; leave full suites and repo-wide checks to CI unless asked.
 - **Fix rounds**: fix findings and check failures you send back, rerunning `validating-ui` only on surfaces touched by UI fixes, and report each fix.
 - **Hard boundaries**: hold every push until you confirm the diff passed review and name the approved head SHA (when you can't read its worktree, push each head for review to `wip/<ticket>` instead, for you to fetch); then run **Open the PR** pushing that exact head to its branch (leaving the review report to you). **Never merge.**
 - **Escalations & friction**: bring decisions that would escalate to you (you make the call), and attach new friction log entries (`closing-the-loop`) to every report.
