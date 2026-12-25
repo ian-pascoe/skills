@@ -78,6 +78,10 @@ _Avoid_: ship, release, deliver
 A change whose PR is merged into the default branch and whose tickets are closed.
 _Avoid_: merged, shipped, done
 
+**Fast land**:
+Land a small, low-risk change through targeted checks, an in-thread self-check, a PR, and checks, skipping dual-axis `code-review`.
+_Avoid_: quick merge, yolo merge, fast ship
+
 **Approach**:
 Take an approved change through building, review, a PR, and checks, stopping short of the merge for a person's sign-off.
 _Avoid_: ready, stage, propose
