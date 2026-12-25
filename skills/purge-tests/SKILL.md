@@ -9,8 +9,8 @@ Prune **noise** from the test suite so only **high-signal** tests remain: integr
 ## 1. Confirm scope and keep list
 
 1. Confirm the target scope (specific files, packages, or the whole repo).
-2. Ask the user for a `keep list:` if they have not provided one (tests, fixtures, dogfooding setups, or smoke/contract suites that must stay untouched).
-3. Always protect every `keep list:` entry, dogfooding setups, smoke or contract coverage, and shared helpers or fixtures still used by kept tests.
+2. Ask the user for a `keep list:` if they have not provided one.
+3. Mark the **protected set** as off-limits: every `keep list:` entry, dogfooding setups, smoke or contract coverage, and shared helpers or fixtures still used by kept tests.
 
 Done when scope and `keep list:` are settled.
 
@@ -27,7 +27,7 @@ Done when every test in scope has been read and classified.
 
 1. Delete every **cut** test file or case.
 2. Remove orphaned test-only mocks, snapshots, and helpers left unused by the deletions.
-3. Leave production code, shared fixtures still referenced by kept tests, and every `keep list:` entry untouched.
+3. Leave production code and the **protected set** untouched.
 
 Done when every cut item and its dead test-only scaffolding are removed.
 
@@ -36,7 +36,7 @@ Done when every cut item and its dead test-only scaffolding are removed.
 1. Run targeted tests on the remaining affected suites, plus typecheck and lint on touched test files.
 2. Fix any broken imports or helper references left behind by the purge, then re-run the affected suites.
 
-Done when every remaining affected suite is green.
+Done when every remaining affected suite, typecheck, and lint are green.
 
 ## 5. Report and optional value bar
 
@@ -49,7 +49,6 @@ Done when every remaining affected suite is green.
 
 - Integration, contract, and critical-path tests exercising real boundaries, public APIs, or end-to-end user flows.
 - Regression tests pinned to real bugs that would otherwise silently recur.
-- Smoke suites, dogfooding setups, and fixtures supporting kept tests.
 
 **Cut (noise — when in doubt, throw it out):**
 

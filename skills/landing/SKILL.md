@@ -37,8 +37,8 @@ Use fast mode only when explicitly asked (such as via `fast-land` or "fast land"
    - Detached HEAD or on the default branch → branch from the up-to-date default branch (**Default branch**) as `<ticket>-<slug>`, or `<slug>` without a ticket.
    - Already on a feature branch → keep it.
 4. **Check for an existing open PR** (**Find PRs**):
-   - Open PR whose latest review report or fast-mode check note (**List comments**, or its body's `## Review`) covers the current diff (names the current head, or `git range-diff` shows only `=` against that head) → jump to **Pass checks**.
-   - Open PR without a covering review report or fast-mode check note → jump to **Review**.
+   - Open PR whose latest review report (or fast-mode check note, in fast mode) (**List comments**, or its body's `## Review`) covers the current diff (names the current head, or `git range-diff` shows only `=` against that head) → jump to **Pass checks**.
+   - Open PR without a covering review report (or fast-mode check note, in fast mode) → jump to **Review**.
    - No open PR → proceed to **Build**.
 
 ## Build
