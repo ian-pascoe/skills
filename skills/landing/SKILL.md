@@ -34,7 +34,7 @@ Global invariants:
 ## Build
 
 1. Build with `tdd`. Treat seams named in the plan or ticket as agreed; otherwise choose them yourself and list them in the PR body.
-2. Typecheck and run targeted tests as you go; run the full suite at the end unless environment rules leave repo-wide checks to CI.
+2. Verify with targeted checks first (touched test files, single-package typecheck, changed-file lint/format); run the full suite at the end only when environment rules don't leave repo-wide checks to CI.
 3. Commit only the paths the change touches; leave unrelated dirty files unstaged and note them for the ledger.
 
 ## Review
@@ -73,7 +73,7 @@ The PR is ready to merge once its current diff has passed review and its current
 
 **Checks:**
 
-1. Wait on the PR's checks (**Checks**), polling every 30 s where the host has no watch command.
+1. Wait on the PR's checks (**Checks**): prefer harness-native reactive PR watching (non-blocking wakeup) when available; fall back to the host's CLI watch command (or bounded polling every 30 s only where the host has no watch command) when no reactive watch tool exists. Delegated subagents never block on CI — return the PR URL, head SHA, and current check/review state to the parent.
    - No check changes state for 60 minutes → escalate and keep waiting.
    - No checks exist only when merge rules require none, the repo has no workflow config for the host, and nothing reports 2 minutes after push; record this in the ledger.
 2. On a failure, read the logs:
