@@ -26,5 +26,40 @@ jobs:
           run-install: |
             args: ["--frozen-lockfile", "--ignore-scripts"]
 
-      - name: Verify
-        run: vp run verify
+      - name: Verify (check, test, check:references in parallel)
+        shell: bash
+        run: |
+          set -uo pipefail
+          log_dir="$(mktemp -d)"
+          trap 'rm -rf "$log_dir"' EXIT
+
+          vp check >"$log_dir/check.log" 2>&1 & pid_check=$!
+          vp test run >"$log_dir/test.log" 2>&1 & pid_test=$!
+          vp run check:references >"$log_dir/refs.log" 2>&1 & pid_refs=$!
+
+          rc=0
+          set +e
+          wait "$pid_check"; rc_check=$?
+          wait "$pid_test"; rc_test=$?
+          wait "$pid_refs"; rc_refs=$?
+          set -e
+
+          for pair in \
+            "Check:check:$rc_check" \
+            "Tests:test:$rc_test" \
+            "References:refs:$rc_refs"; do
+            IFS=':' read -r label name code <<< "$pair"
+            if [ "$code" -eq 0 ]; then
+              echo "::group::${label} (passed)"
+            else
+              echo "::group::${label} (failed, exit ${code})"
+              rc=1
+            fi
+            cat "$log_dir/${name}.log"
+            echo "::endgroup::"
+            if [ "$code" -ne 0 ]; then
+              echo "::error::${label} failed (exit ${code})"
+            fi
+          done
+
+          exit "$rc"
