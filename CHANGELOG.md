@@ -1,5 +1,21 @@
 # @ian-pascoe/skills
 
+## 0.9.0
+
+### Minor Changes
+
+- [#40](https://github.com/ian-pascoe/skills/pull/40) [`418e3da`](https://github.com/ian-pascoe/skills/commit/418e3da90c813fc66c4369b5e4048cdd94c7c23f) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Add `fast-land` (and fast mode in `landing`) to land small, low-risk changes via targeted checks and an in-thread self-check while auto-escalating risky or ambiguous diffs to full review, and add `purge-tests` to aggressively prune low-value, redundant, or brittle tests while preserving high-signal coverage and user keep lists.
+
+### Patch Changes
+
+- [`e061d03`](https://github.com/ian-pascoe/skills/commit/e061d03152aa32aa3c07867331d37ecf9e6f7bb5) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Make `validating-ui` and `setup-ian-pascoe-skills` driver-agnostic instead of hardcoding `agent-browser` and `agent-desktop`, allow `landing` to honor environment test-scope rules, and tighten model-invoked skill descriptions.
+
+- [#39](https://github.com/ian-pascoe/skills/pull/39) [`4f79a06`](https://github.com/ian-pascoe/skills/commit/4f79a065a122aab6a4749c4424ac672bccfd7585) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Add a trivial standalone change fast-path in `landing` to skip dual-axis review subagents when a diff touches zero executable code or config, and require full rendered-media inspection (frames, duration, dimensions, audio sync and sample rate) before hand-back in `validating-ui`.
+
+- [#35](https://github.com/ian-pascoe/skills/pull/35) [`d622c12`](https://github.com/ian-pascoe/skills/commit/d622c129749ba390859400b6dba70ff6b64a26c6) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Optimize token efficiency and subagent workflows across `closing-the-loop`, `landing`, `lane-landing`, `validating-ui`, and `subagent-grilling`: load `writing-for-agents` only on steering-file or skill friction, read pre-generated diff files directly and allow a single lower-effort delta re-review on small fix cycles, propagate harness model/effort-tier and machine-resources guidance across lanes and subagents, and bound UI screenshot inspection and minor CSS fix re-runs.
+
+- [#36](https://github.com/ian-pascoe/skills/pull/36) [`1090715`](https://github.com/ian-pascoe/skills/commit/1090715ba6d18979b7cf91b4a31128be413a300a) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Prefer non-blocking reactive PR watch tools over blocking shell polling across `code-host`, `landing`, `approaching`, and `lane-landing`: establish a 3-tier check hierarchy in `code-host` and its GitHub reference (reactive watch → instant JSON read → `--watch --fail-fast` fallback, banning hand-rolled `sleep` loops and `gh run watch`), instruct delegated subagents to hand back PR URL, head SHA, and state instead of blocking on CI, and reinforce targeted-check-first verification in `landing`'s Build phase.
+
 ## 0.8.3
 
 ### Patch Changes
