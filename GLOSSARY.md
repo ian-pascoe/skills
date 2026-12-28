@@ -185,3 +185,21 @@ _Avoid_: issue, comment, feedback item
 **Review report**:
 The passing code-review result posted on a PR, naming the head commit it reviewed.
 _Avoid_: review comment, review summary
+
+## Swarming
+
+**Swarm**:
+A map-reduce pass where parallel read-only workers inspect non-overlapping shards, write findings to disk, and independent frontier synthesizers verify and merge them into one report.
+_Avoid_: fan-out, batch run
+
+**Shard**:
+One non-overlapping slice of a swarm's target, sized for a single focused worker pass with its own disk output file.
+_Avoid_: chunk, partition, bucket
+
+**Synthesizer**:
+An independent frontier pass that reads every shard's disk output, verifies cited claims against primary sources, discards false positives, and consolidates findings.
+_Avoid_: reducer, aggregator, summarizer
+
+**Fixed-point loop**:
+In an exhaustive bug-hunt, landing verified fixes and re-swarming only changed and adjacent surfaces until verified P0/P1 findings reach zero.
+_Avoid_: convergence loop, rerun loop
