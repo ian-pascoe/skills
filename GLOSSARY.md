@@ -189,17 +189,17 @@ _Avoid_: review comment, review summary
 ## Swarming
 
 **Swarm**:
-A map-reduce pass where parallel read-only workers inspect non-overlapping shards, write findings to disk, and independent frontier synthesizers verify and merge them into one report.
+A gated map-reduce pass where flat parallel workers (read-only on shared targets, or isolated per candidate in experiment sweeps) process non-overlapping shards, write structured outputs to disk, and blind frontier synthesizers verify and merge them into one report.
 _Avoid_: fan-out, batch run
 
 **Shard**:
-One non-overlapping slice of a swarm's target, sized for a single focused worker pass with its own disk output file.
+One non-overlapping reporting slice of a swarm's target (or an isolated experiment variant/slice), sized with headroom for one worker pass with its own disk output file.
 _Avoid_: chunk, partition, bucket
 
 **Synthesizer**:
-An independent frontier pass that reads every shard's disk output, verifies cited claims against primary sources, discards false positives, and consolidates findings.
+A blind frontier pass in a clean context that reads shard outputs on disk, verifies cited claims against primary sources (and diffs/logs in experiment sweeps), separates verified, rejected, and unverified items, and consolidates findings.
 _Avoid_: reducer, aggregator, summarizer
 
 **Fixed-point loop**:
-In an exhaustive bug-hunt, landing verified fixes and re-swarming only changed and adjacent surfaces until verified P0/P1 findings reach zero.
+In a bug-hunt fixing in place, a bounded loop (default `max_passes = 3`) that checkpoints the commit SHA, lands operator-aligned verified fixes, runs grounded checks, and re-swarms changed and adjacent surfaces in fresh verify-first contexts until halting on zero grounded P0/P1 findings, `max_passes`, oscillation, or stagnation/regression.
 _Avoid_: convergence loop, rerun loop
