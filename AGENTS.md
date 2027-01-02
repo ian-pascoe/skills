@@ -18,7 +18,7 @@ Pick the bump by what a skill user would notice:
 - `minor`: a new skill.
 - `patch`: a behaviour change to an existing skill.
 
-CI runs `vp run verify`. When you edit a skill or a code host reference, its `check:references` step enforces the rules in `scripts/check-references.ts`.
+CI runs `vp check`, `vp test run`, and `vp run check:references` in parallel (the same checks `vp run verify` runs sequentially). When you edit a skill or a code host reference, the `check:references` step enforces the rules in `scripts/check-references.ts`.
 
 ## Agent skills
 
