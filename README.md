@@ -32,7 +32,7 @@ Skills here may depend on each other; when installing single skills with `--skil
 | [`fast-land`](skills/fast-land/SKILL.md)                               | user          | Runs `landing` in fast mode for small, low-risk changes.                                                                                                                                                                                                                | `landing`                                                                                                                                              |
 | [`approaching`](skills/approaching/SKILL.md)                           | agent or user | Builds a change, reviews it, opens its PR, and gets its checks green, then stops short of the merge for your sign-off.                                                                                                                                                  | `landing`, `closing-the-loop`                                                                                                                          |
 | [`approach`](skills/approach/SKILL.md)                                 | user          | Runs `approaching`.                                                                                                                                                                                                                                                     | `approaching`                                                                                                                                          |
-| [`lane-landing`](skills/lane-landing/SKILL.md)                         | agent or user | Lands a parent issue's tickets, or a list, in parallel lanes of subagents, pausing once to approve the plan.                                                                                                                                                            | `code-host`, `landing`, `closing-the-loop`, `escalating-to-user`, [persistent subagents](#persistent-subagents)                                        |
+| [`lane-landing`](skills/lane-landing/SKILL.md)                         | agent or user | Lands a parent issue's tickets, or a list, in parallel lanes of subagents, pausing once to approve the plan.                                                                                                                                                            | `code-host`, `landing`, `closing-the-loop`, `escalating-to-user`, `validating-ui` for UI changes, [persistent subagents](#persistent-subagents)        |
 | [`land-tickets`](skills/land-tickets/SKILL.md)                         | user          | Runs `lane-landing`.                                                                                                                                                                                                                                                    | `lane-landing`                                                                                                                                         |
 | [`addressing-pr-review`](skills/addressing-pr-review/SKILL.md)         | agent or user | Addresses the unresolved review feedback on the current branch's PR, then commits and pushes the fixes.                                                                                                                                                                 | `code-host`                                                                                                                                            |
 | [`address-pr-review`](skills/address-pr-review/SKILL.md)               | user          | Runs `addressing-pr-review`.                                                                                                                                                                                                                                            | `addressing-pr-review`                                                                                                                                 |
@@ -69,7 +69,7 @@ Then set up each repo you use them in: see [Setup](#setup).
 
 ### `tdd`
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd). The red-green-refactor loop `landing` builds a change with. It consults [`codebase-design`](#codebase-design) for interface vocabulary, so install that too.
+[Source](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd). The red → green loop `landing` builds a change with (refactoring belongs to review). It consults [`codebase-design`](#codebase-design) for interface vocabulary, so install that too.
 
 ### `code-review`
 
@@ -85,17 +85,17 @@ Then set up each repo you use them in: see [Setup](#setup).
 
 ### Code host
 
-`code-host` runs commands on the repo's code host for `landing`, `lane-landing`, `addressing-pr-review`, and `validating-ui`, so they need a remote they can push to and, for that host, one of:
+`code-host` runs commands on the repo's code host for `landing`, `approaching`, `lane-landing`, `addressing-pr-review`, `validating-ui`, and `setup-ian-pascoe-skills`, so they need a remote they can push to (except `setup-ian-pascoe-skills`, which notes missing push access and carries on) and, for that host, one of:
 
-| Code host                      | Needs                                                                                                                  |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| GitHub (and Enterprise)        | an authenticated [`gh`](https://cli.github.com)                                                                        |
-| GitLab (.com and self-managed) | an authenticated [`glab`](https://gitlab.com/gitlab-org/cli)                                                           |
-| Bitbucket Cloud                | `curl`, `jq`, and `BITBUCKET_EMAIL` plus `BITBUCKET_API_TOKEN` (an Atlassian API token)                                |
-| Azure DevOps Services          | `az` with the `azure-devops` extension, logged in                                                                      |
-| Gitea                          | an authenticated [`gt`](https://gitea.com/gitea/cli) on Gitea 28 or newer; below that, `curl`, `jq`, and `GITEA_TOKEN` |
-| Forgejo, Codeberg              | `curl`, `jq`, and `FORGEJO_TOKEN`                                                                                      |
-| [GitCafe](https://git.cafe)    | an authenticated `cafe` ([`@gitcafe/cli`](https://git.cafe/docs/getting-started/cli.md))                               |
+| Code host                      | Needs                                                                                                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GitHub (and Enterprise)        | an authenticated [`gh`](https://cli.github.com)                                                                                                                        |
+| GitLab (.com and self-managed) | an authenticated [`glab`](https://gitlab.com/gitlab-org/cli) and `jq`                                                                                                  |
+| Bitbucket Cloud                | `curl`, `jq`, and `BITBUCKET_EMAIL` plus `BITBUCKET_API_TOKEN` (an Atlassian API token)                                                                                |
+| Azure DevOps Services          | `az` with the `azure-devops` extension, logged in, plus `jq` (and `curl` + `AZURE_DEVOPS_EXT_PAT` for attachments)                                                     |
+| Gitea                          | an authenticated [`gt`](https://gitea.com/gitea/cli) on Gitea 28 or newer (plus `curl` and `GITEA_TOKEN` for attachments); below that, `curl`, `jq`, and `GITEA_TOKEN` |
+| Forgejo, Codeberg              | `curl`, `jq`, and `FORGEJO_TOKEN`                                                                                                                                      |
+| [GitCafe](https://git.cafe)    | an authenticated `cafe` ([`@gitcafe/cli`](https://git.cafe/docs/getting-started/cli.md))                                                                               |
 
 Each host's commands live in [`skills/code-host/references/`](skills/code-host/references). They were researched from primary sources ([findings](docs/research/forge-clis.md)), and only GitHub's have been exercised so far. Bitbucket Data Center and Azure DevOps Server aren't covered.
 
@@ -119,7 +119,7 @@ For web, Electron, webview desktop, and mobile UIs, `setup-ian-pascoe-skills` ru
 
 ### Persistent subagents
 
-`subagent-grilling` (including when `split-grilling` uses it) and `lane-landing` need a harness that can spawn subagents and keep messaging them across turns, such as pi's subagent tools. The subagents load this repo's skills (`escalating-to-user`, `landing`, `closing-the-loop`), so install them where the subagents can see them too. `swarming` only needs parallel one-shot subagents rather than persistent multi-turn ones.
+`subagent-grilling` (including when `split-grilling` uses it) and `lane-landing` need a harness that can spawn subagents and keep messaging them across turns, such as pi's subagent tools. The subagents load this repo's skills (`escalating-to-user`, `code-host`, `landing`, `validating-ui`, `closing-the-loop`), so install them where the subagents can see them too. `swarming` only needs parallel one-shot subagents rather than persistent multi-turn ones.
 
 ## Setup
 
