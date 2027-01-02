@@ -66,7 +66,12 @@ export function checkReferences(files: Record<string, string>): string[] {
       ...(/^skills\/[^/]+\/SKILL\.md$/.test(path) ? checkHostCommands(path, content) : []),
     ]),
     ...checkHostnameTable(files),
-    ...POINTING_SKILLS.flatMap((path) => checkPointers(path, files[path] ?? "")),
+    ...POINTING_SKILLS.flatMap((path) => {
+      const content = files[path];
+      return content === undefined
+        ? [`${path}: listed in POINTING_SKILLS but missing`]
+        : checkPointers(path, content);
+    }),
   ];
 }
 
