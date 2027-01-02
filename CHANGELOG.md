@@ -1,5 +1,11 @@
 # @ian-pascoe/skills
 
+## 0.11.0
+
+### Minor Changes
+
+- [#50](https://github.com/ian-pascoe/skills/pull/50) [`35b75c6`](https://github.com/ian-pascoe/skills/commit/35b75c6b360cf3181d4e4eebc0104197da5cd884) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Add `tiered-testing` to separate disposable verification proofs (`verify/`) from the permanent production test suite, including stack plumbing and GitHub Actions workflow templates for TTL pruning and `prod-suite` PR labeling, and wire it into `landing`, `approaching`, and `setup-ian-pascoe-skills`.
+
 ## 0.10.0
 
 ### Minor Changes
