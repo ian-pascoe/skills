@@ -34,11 +34,11 @@ const header = [
   "- **Placeholders:** `<n>` PR number",
 ].join("\n");
 
-function reference(title: string, headings: string[] = TEMPLATE, mergeExtra = ""): string {
+function reference(title: string, mergeExtra = ""): string {
   return [
     `# ${title}`,
     header,
-    ...headings.map((h) => `## ${h}\n\nText.${h === "Merge" ? mergeExtra : ""}`),
+    ...TEMPLATE.map((h) => `## ${h}\n\nText.${h === "Merge" ? mergeExtra : ""}`),
   ].join("\n\n");
 }
 
@@ -59,9 +59,14 @@ const laneLanding = "Retarget the child's PR (**Retarget**).\n";
 function repo(overrides: Record<string, string | undefined> = {}): Record<string, string> {
   const files: Record<string, string | undefined> = {
     "skills/code-host/SKILL.md": codeHost,
+    "skills/landing/SKILL.md": "",
+    "skills/approaching/SKILL.md": "",
     "skills/lane-landing/SKILL.md": laneLanding,
+    "skills/addressing-pr-review/SKILL.md": "",
+    "skills/setup-ian-pascoe-skills/SKILL.md": "",
+    "skills/validating-ui/SKILL.md": "",
     "skills/code-host/references/github.md": reference("GitHub"),
-    "skills/code-host/references/gitlab.md": reference("GitLab", TEMPLATE, MERGE_PATH),
+    "skills/code-host/references/gitlab.md": reference("GitLab", MERGE_PATH),
     ...overrides,
   };
   return Object.fromEntries(
@@ -71,6 +76,13 @@ function repo(overrides: Record<string, string | undefined> = {}): Record<string
 
 test("a repo whose references follow the template has no problems", () => {
   expect(checkReferences(repo())).toEqual([]);
+});
+
+test("a pointing skill missing from the checked files is reported", () => {
+  const files = repo({ "skills/landing/SKILL.md": undefined });
+  expect(checkReferences(files)).toEqual([
+    "skills/landing/SKILL.md: listed in POINTING_SKILLS but missing",
+  ]);
 });
 
 test("a reference missing from the hostname table is reported", () => {
