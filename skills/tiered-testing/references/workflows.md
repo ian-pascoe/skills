@@ -53,10 +53,13 @@ jobs:
 
           is_scaffolding() {
             local rel="$1"
+            local base
+            base="$(basename "$rel")"
             case "$rel" in
-              README.md|Cargo.toml|Cargo.lock|package.json|tsconfig.json|pyproject.toml|.gitignore|.gitkeep) return 0 ;;
-              */README.md|*/Cargo.toml|*/Cargo.lock|*/package.json|*/tsconfig.json|*/pyproject.toml|*/.gitignore|*/.gitkeep) return 0 ;;
               .cargo/*|src/*) return 0 ;;
+            esac
+            case "$base" in
+              README.md|Cargo.toml|Cargo.lock|package.json|tsconfig.json|pyproject.toml|.gitignore|.gitkeep|vitest.config.*|vite.config.*) return 0 ;;
               *) return 1 ;;
             esac
           }
@@ -159,11 +162,12 @@ concurrency:
 
 permissions:
   contents: read
+  issues: write
   pull-requests: write
 
 jobs:
   label:
-    if: github.event.pull_request.head.repo.fork == false
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -178,8 +182,10 @@ jobs:
         run: |
           set -euo pipefail
 
+          changed_files="$(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" --jq '.[] | .filename, (.previous_filename // empty)')"
           matched=false
           while IFS= read -r path; do
+            [ -n "$path" ] || continue
             case "$path" in
               verify/*) continue ;;
             esac
@@ -187,19 +193,27 @@ jobs:
               matched=true
               break
             fi
-          done < <(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" --jq '.[].filename')
+          done <<<"$changed_files"
 
+          labels="$(gh api --paginate "repos/${REPO}/issues/${PR_NUMBER}/labels" --jq '.[].name')"
           has_label=false
-          if gh api --paginate "repos/${REPO}/issues/${PR_NUMBER}/labels" --jq '.[].name' | grep -Fxq "$LABEL_NAME"; then
+          if grep -Fxq "$LABEL_NAME" <<<"$labels"; then
             has_label=true
           fi
 
           if [ "$matched" = true ] && [ "$has_label" = false ]; then
             if ! gh api "repos/${REPO}/labels/${LABEL_NAME}" >/dev/null 2>&1; then
-              gh api -X POST "repos/${REPO}/labels" \
+              if ! create_err="$(gh api -X POST "repos/${REPO}/labels" \
                 -f name="$LABEL_NAME" \
                 -f color="0E8A16" \
-                -f description="Touches permanent production test suite"
+                -f description="Touches permanent production test suite" 2>&1)"; then
+                if [[ "$create_err" == *"already_exists"* || "$create_err" == *"422"* ]]; then
+                  echo "Label ${LABEL_NAME} already created concurrently."
+                else
+                  echo "$create_err" >&2
+                  exit 1
+                fi
+              fi
             fi
             gh api -X POST "repos/${REPO}/issues/${PR_NUMBER}/labels" \
               -f "labels[]=${LABEL_NAME}"
@@ -211,5 +225,3 @@ jobs:
             echo "No label change needed (matched=${matched}, has_label=${has_label})."
           fi
 ```
-
-Note: On repos where `GITHUB_TOKEN` receives `403` when creating a new label for the first time, either create `prod-suite` once manually or add `issues: write` to `permissions`.
