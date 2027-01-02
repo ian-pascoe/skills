@@ -1,5 +1,11 @@
 # @ian-pascoe/skills
 
+## 0.11.1
+
+### Patch Changes
+
+- [#52](https://github.com/ian-pascoe/skills/pull/52) [`3aafea8`](https://github.com/ian-pascoe/skills/commit/3aafea8da4e1e8f39a60004a3243499d6a435a23) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Refine `tiered-testing` stack and workflow templates from pilot feedback: document Vite+ root imports and `fmt.ignorePatterns`, harden `prune:verify` for ESM, symlinks, missing directories, and invalid calendar dates, add Rust `/verify/Cargo.lock`, binary-crate, and `verify/tests/` notes, and update the GitHub Actions workflows with `timeout-minutes: 5`, SC2295 quoting, an explicit `git fetch` refspec, minimal `label-prod-suite.yml` permissions, and nested test regex guidance.
+
 ## 0.11.0
 
 ### Minor Changes
