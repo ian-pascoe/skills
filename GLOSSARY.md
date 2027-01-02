@@ -203,3 +203,17 @@ _Avoid_: reducer, aggregator, summarizer
 **Fixed-point loop**:
 In a bug-hunt fixing in place, a bounded loop (default `max_passes = 3`) that checkpoints the commit SHA, lands operator-aligned verified fixes, runs grounded checks, and re-swarms changed and adjacent surfaces in fresh verify-first contexts until halting on zero grounded P0/P1 findings, `max_passes`, oscillation, or stagnation/regression.
 _Avoid_: convergence loop, rerun loop
+
+## Tiered testing
+
+**Verify bucket**:
+A repo's disposable verification directory (default `verify/`) where agents write and run dated implementation proofs (`YYYY-MM-DD-<slug>.<ext>`), excluded from CI, releases, typechecks, and linters and pruned by TTL (or gitignored when `TTL: 0`).
+_Avoid_: scratch tests, temp tests, throwaway suite
+
+**Production suite**:
+The repo's existing permanent test paths run on CI and releases, treated as hands-off while iterating except for promoted contracts, security/isolation boundaries, invariants, or real bug regressions.
+_Avoid_: real tests, main suite
+
+**Promotion**:
+Moving 1–3 high-signal black-box contract, security/isolation boundary, invariant, or bug-regression tests from implementation into the production suite with a 1-line rationale comment and a `### Production Suite` PR body bullet.
+_Avoid_: graduation, uplift
