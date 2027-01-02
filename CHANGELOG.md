@@ -1,5 +1,19 @@
 # @ian-pascoe/skills
 
+## 0.10.0
+
+### Minor Changes
+
+- [#41](https://github.com/ian-pascoe/skills/pull/41) [`3b582e9`](https://github.com/ian-pascoe/skills/commit/3b582e9e63b54c08a5977d49ca2072eb5565f511) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Add `swarming` (and its `swarm` wrapper) to run model-agnostic map-reduce swarms of parallel read-only workers with disk-backed shard outputs, verified frontier synthesis, and optional fixed-point bug-hunt loops.
+
+### Patch Changes
+
+- [#44](https://github.com/ian-pascoe/skills/pull/44) [`edeee54`](https://github.com/ian-pascoe/skills/commit/edeee544870d08e05bfe007c76a604da7d4e45ab) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Align `code-host` polling guidance with `landing` and host references lacking a CLI watch command, and fix Gitea and Forgejo reference metadata drift.
+
+- [#48](https://github.com/ian-pascoe/skills/pull/48) [`15b3619`](https://github.com/ian-pascoe/skills/commit/15b3619f3c1ef6a8c2e803f7626d836f4d432fb1) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Tighten the `description` on all twelve model-invoked skills, move branch-specific guidance from `landing`, `validating-ui`, `swarming`, `closing-the-loop`, and `lane-landing` into sibling `references/` files, make `addressing-pr-review` the single source of truth for PR thread author rules, and add a T3 Code native PR tool mapping to `code-host`'s GitHub reference. `setup-ian-pascoe-skills` now points to the README for install commands, `purge-tests` points to `tdd` for tautological-test anti-patterns, and `lane-landing` briefs implementers with harness-native worktree and subagent primitives.
+
+- [#43](https://github.com/ian-pascoe/skills/pull/43) [`b96136d`](https://github.com/ian-pascoe/skills/commit/b96136d3714a24ca48be76f12099c1dc01f4cbf6) Thanks [@ian-pascoe](https://github.com/ian-pascoe)! - Upgrade `swarming` with a pre-flight entry gate, untrusted-data trust boundaries, primary-source entailment and negative-coverage verification, compaction-safe manifests with headroom-triggered grouped reduce, a bounded SHA-grounded fixed-point loop, and a disclosed `experiments.md` reference for experiment and eval sweeps.
+
 ## 0.9.0
 
 ### Minor Changes
